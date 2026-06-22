@@ -191,9 +191,9 @@
     }
     .inquiry-actions{
       display:grid;
-      grid-template-columns:1fr 1fr;
+      grid-template-columns:1fr;
       gap:16px;
-      max-width:760px;
+      max-width:420px;
       margin:0 auto;
       align-items:stretch;
     }
@@ -207,7 +207,7 @@
       flex-direction:column;
       align-items:center;
       justify-content:center;
-      min-height:330px;
+      min-height:360px;
       text-align:center;
     }
     .option-title{
@@ -307,7 +307,7 @@
             </p>
             <div class="hero-actions">
               <a class="btn btn-primary" href="#locations">우리 지점 단체방 입장하기</a>
-              <a class="btn btn-line" href="#inquiry">QR로 문의하기</a>
+              <a class="btn btn-line" href="#inquiry">문의하기</a>
             </div>
             <div class="hero-points">
               <span>공동구매 특가</span>
@@ -362,63 +362,9 @@
       <section id="locations">
         <div class="section-head">
           <h2>지점별 단체방 입장</h2>
-          <p>아래 지점 카드를 눌러 각 단체카톡방으로 입장할 수 있습니다. 현재 링크는 예시이며 실제 오픈채팅 링크로 교체하면 됩니다.</p>
+          <p>현재는 경기도 이천점, 영등포 보라매점만 운영합니다. 지점이 추가되면 아래 목록에 그대로 추가하면 됩니다.</p>
         </div>
-        <div class="chat-grid">
-          <article class="chat-card">
-            <div class="chat-top">
-              <h3>부평캐슬앤더샵</h3>
-              <span class="status">운영중</span>
-            </div>
-            <p>공동구매 상품 오픈, 배송 일정, 공지사항을 확인할 수 있습니다.</p>
-            <a class="btn btn-primary" href="#" target="_blank" rel="noopener">단체방 입장하기</a>
-          </article>
-
-          <article class="chat-card">
-            <div class="chat-top">
-              <h3>e편한세상 부평그랑힐스</h3>
-              <span class="status">운영중</span>
-            </div>
-            <p>우리 아파트 공동구매 소식과 배송 안내를 빠르게 확인할 수 있습니다.</p>
-            <a class="btn btn-primary" href="#" target="_blank" rel="noopener">단체방 입장하기</a>
-          </article>
-
-          <article class="chat-card">
-            <div class="chat-top">
-              <h3>부평두산위브더파크</h3>
-              <span class="status">운영중</span>
-            </div>
-            <p>상품별 마감 일정과 문고리배송 공지를 단체방에서 확인하세요.</p>
-            <a class="btn btn-primary" href="#" target="_blank" rel="noopener">단체방 입장하기</a>
-          </article>
-
-          <article class="chat-card">
-            <div class="chat-top">
-              <h3>청천푸르지오</h3>
-              <span class="status">운영중</span>
-            </div>
-            <p>공동구매 상품 공지와 배송 가능 일정을 안내받을 수 있습니다.</p>
-            <a class="btn btn-primary" href="#" target="_blank" rel="noopener">단체방 입장하기</a>
-          </article>
-
-          <article class="chat-card">
-            <div class="chat-top">
-              <h3>하우스디</h3>
-              <span class="status">운영중</span>
-            </div>
-            <p>무료배송 가능 상품과 공동구매 일정이 정리되어 안내됩니다.</p>
-            <a class="btn btn-primary" href="#" target="_blank" rel="noopener">단체방 입장하기</a>
-          </article>
-
-          <article class="chat-card">
-            <div class="chat-top">
-              <h3>우리 아파트는 준비중</h3>
-              <span class="status">문의</span>
-            </div>
-            <p>아직 없는 지점은 문의하기를 통해 배송 가능 여부를 접수해주세요.</p>
-            <a class="btn btn-line js-inquiry-link" href="#" target="_blank" rel="noopener">문의하기</a>
-          </article>
-        </div>
+        <div class="chat-grid" id="branch-list"></div>
       </section>
 
       <section id="inquiry">
@@ -426,7 +372,7 @@
           <div class="inquiry-title">
             <div class="line"></div>
             <h2>문의하기</h2>
-            <p>1:1 상담, 입점, 제휴 문의를 구글폼으로 접수받습니다.</p>
+            <p>문의는 카카오 오픈채팅으로 연결됩니다.</p>
           </div>
 
           <div class="inquiry-card">
@@ -434,29 +380,23 @@
               <div class="inquiry-option">
                 <h3 class="option-title">모바일로 문의하기</h3>
                 <div class="qr-box">
-                  <img src="" alt="구글폼 QR 코드" id="contact-qr-image">
+                  <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXIAAAFyAQAAAADAX2ykAAACcUlEQVR4nO2bQW7bMBBF35QCvJSBHCBHoW5W9Ei9gXWUHKAAtQxA43dBUlbSFklQRTWL4UoS32KAwadnPscmPrLmLx/CwXnnnXfeeeed/xNvdQ0wn68GywCzmdm0tL3pwHic35mPkqQEsJwEY8a+piAgSJL0kv/seJzfmV+aQqOei2r17TGXvSLsY+Nxfh9+eP1hnkDzo7D4NGSxHBuP8/vyv+QXwGICzedwfDzO78u3/I4CFjDGBHAdgKsJYGuB3Fv8zr+Ln83M7AzEpwGblpOIKcgmrqV8PjYe53fi0at1GTMw1tKqFta33XuL3/k3Vml+ojK6UBsiYgoiJtBlzHh+++XZqLYkeVTpf4mt6y3foue3Q76JM1H0W9NNk+6FUF9dvz3yLW+EqlrGJuJY/CsoJ7Xnt0f+9/otTuWo6k9e2nHt+e2N3/z+SsoATbVVzl4//xd8ECynJl2CpBTKq98f9cu3/iitx3AK23Zp3XD9dsnX/FIKKjb9UXuSJHl+O+XX+nn7BKvTAd7/9sxvz2elm3V1+/2tx7Xnt0u+3B+J5WrEy7MJcn0FjPi9XiIdFI/z+/Iv/Wco9XOxJm+XDGk1tu4tfuffw9daWZJNYwYWM2JiNaGv3h/1yZfzud3uhiyWBxmjsNmCjOUhw5gHHROP85/Cx+ZK2gSU+diodhM828nnJ/vm2/zk7eqorNnMiMrYdGg8zu/Dv56vs1owXwfN5x+DWB6yzbYOYd1b/M5/jK9Tz23+qhXRQTb9k3ic/zt+7Y/UDI3WKd1SW7on74965Jv/XNZWsGz9Sc9vp/wLc+rt5f/vdt5555133vkd+J+iUR61bmTvOAAAAABJRU5ErkJggg==" alt="문의 오픈채팅 QR 코드" id="contact-qr-image">
                 </div>
-                <p class="qr-help">QR 스캔 후 문의폼으로 바로 이동</p>
-              </div>
-
-              <div class="inquiry-option">
-                <h3 class="option-title">PC로 문의하기</h3>
-                <div class="pc-btn-wrap">
-                  <a class="btn btn-primary btn-pc js-inquiry-link" href="#" target="_blank" rel="noopener">PC로 문의하기 →</a>
-                </div>
+                <p class="qr-help">QR 스캔 후 문의 오픈채팅으로 이동</p>
+                <a class="btn btn-primary js-inquiry-link" href="#" target="_blank" rel="noopener" style="width:100%;margin-top:18px;">문의하기 →</a>
               </div>
             </div>
           </div>
 
           <p class="note">
-            추천: 구글폼 첫 질문에서 “1:1 상담 / 우리 아파트 배송 신청 / 입점 / 제휴” 중 하나를 선택하게 만들면 운영이 훨씬 깔끔합니다.
+            문의 오픈채팅에서 배송지역, 입점, 제휴 관련 내용을 남겨주시면 순차적으로 확인합니다.
           </p>
         </div>
       </section>
     </main>
 
     <div class="bottom">
-      <a class="btn btn-primary" href="#inquiry">QR로 문의하기</a>
+      <a class="btn btn-primary" href="#inquiry">문의하기</a>
     </div>
   </div>
 
@@ -464,15 +404,65 @@
     /*
       사용 방법:
       1) CONTACT_FORM_URL에 실제 구글폼 URL을 넣으면
-         - '우리 아파트는 준비중' 문의하기
+         - '지점 추가 문의' 문의하기
          - 하단 '바로 문의하기'
          버튼이 모두 같은 구글폼으로 연결됩니다.
 
       2) CONTACT_QR_IMAGE_URL에 실제 QR 이미지 URL을 넣으면
          문의하기 영역의 QR 이미지가 자동 교체됩니다.
     */
-    const CONTACT_FORM_URL = "https://forms.gle/여기에_구글폼_링크";
-    const CONTACT_QR_IMAGE_URL = "";
+    const CONTACT_FORM_URL = "https://open.kakao.com/o/gyJF5GAi";
+    const CONTACT_QR_IMAGE_URL = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAXIAAAFyAQAAAADAX2ykAAACcUlEQVR4nO2bQW7bMBBF35QCvJSBHCBHoW5W9Ei9gXWUHKAAtQxA43dBUlbSFklQRTWL4UoS32KAwadnPscmPrLmLx/CwXnnnXfeeeed/xNvdQ0wn68GywCzmdm0tL3pwHic35mPkqQEsJwEY8a+piAgSJL0kv/seJzfmV+aQqOei2r17TGXvSLsY+Nxfh9+eP1hnkDzo7D4NGSxHBuP8/vyv+QXwGICzedwfDzO78u3/I4CFjDGBHAdgKsJYGuB3Fv8zr+Ln83M7AzEpwGblpOIKcgmrqV8PjYe53fi0at1GTMw1tKqFta33XuL3/k3Vml+ojK6UBsiYgoiJtBlzHh+++XZqLYkeVTpf4mt6y3foue3Q76JM1H0W9NNk+6FUF9dvz3yLW+EqlrGJuJY/CsoJ7Xnt0f+9/otTuWo6k9e2nHt+e2N3/z+SsoATbVVzl4//xd8ECynJl2CpBTKq98f9cu3/iitx3AK23Zp3XD9dsnX/FIKKjb9UXuSJHl+O+XX+nn7BKvTAd7/9sxvz2elm3V1+/2tx7Xnt0u+3B+J5WrEy7MJcn0FjPi9XiIdFI/z+/Iv/Wco9XOxJm+XDGk1tu4tfuffw9daWZJNYwYWM2JiNaGv3h/1yZfzud3uhiyWBxmjsNmCjOUhw5gHHROP85/Cx+ZK2gSU+diodhM828nnJ/vm2/zk7eqorNnMiMrYdGg8zu/Dv56vs1owXwfN5x+DWB6yzbYOYd1b/M5/jK9Tz23+qhXRQTb9k3ic/zt+7Y/UDI3WKd1SW7on74965Jv/XNZWsGz9Sc9vp/wLc+rt5f/vdt5555133vkd+J+iUR61bmTvOAAAAABJRU5ErkJggg==";
+
+    /*
+      지점 추가 방법:
+      아래 BRANCHES 목록에 한 줄만 복사해서 추가하면 됩니다.
+
+      예시:
+      { name: "강남점", area: "서울 강남구", url: "카카오오픈채팅URL", status: "운영중" },
+
+      url에 각 지점별 카카오 오픈채팅 링크를 넣으면 버튼이 바로 연결됩니다.
+    */
+    const BRANCHES = [
+      {
+        name: "경기도 이천점",
+        area: "경기도 이천시",
+        url: "https://open.kakao.com/o/g77eGgCh",
+        status: "운영중"
+      },
+      {
+        name: "영등포 보라매점",
+        area: "서울 영등포구 · 보라매 인근",
+        url: "https://open.kakao.com/o/p9XEMFAi",
+        status: "운영중"
+      }
+    ];
+
+    const branchList = document.getElementById("branch-list");
+    if (branchList) {
+      branchList.innerHTML = BRANCHES.map((branch) => `
+        <article class="chat-card">
+          <div class="chat-top">
+            <h3>${branch.name}</h3>
+            <span class="status">${branch.status}</span>
+          </div>
+          <p>${branch.area} 공동구매 상품 오픈, 배송 일정, 공지사항을 단체방에서 확인할 수 있습니다.</p>
+          <a class="btn btn-primary" href="${branch.url}" target="_blank" rel="noopener">단체방 입장하기</a>
+        </article>
+      `).join("");
+
+      branchList.insertAdjacentHTML("beforeend", `
+        <article class="chat-card">
+          <div class="chat-top">
+            <h3>지점 추가 문의</h3>
+            <span class="status">문의</span>
+          </div>
+          <p>새로운 지역에서 띵동착을 운영하고 싶다면 문의폼으로 신청해주세요.</p>
+          <a class="btn btn-line js-inquiry-link" href="#" target="_blank" rel="noopener">문의하기</a>
+        </article>
+      `);
+    }
+
 
     if (!CONTACT_QR_IMAGE_URL) {
       const qrEl = document.getElementById("contact-qr-image");
